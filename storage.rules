@@ -1,0 +1,15 @@
+// storage.rules
+// Paste this in: Firebase Console > Storage > Rules
+
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /reports/{fileName} {
+      // Anyone can upload report photos
+      allow write: if request.resource.size < 5 * 1024 * 1024  // max 5MB
+                   && request.resource.contentType.matches('image/.*');
+      // Anyone can view photos
+      allow read: if true;
+    }
+  }
+}

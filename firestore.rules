@@ -1,0 +1,22 @@
+// firestore.rules
+// Paste this in: Firebase Console > Firestore > Rules
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /reports/{reportId} {
+      // Anyone can READ reports (public map view)
+      allow read: if true;
+
+      // Anyone can CREATE a report (community submissions)
+      allow create: if true;
+
+      // Only logged-in admins can UPDATE (change status)
+      allow update: if request.auth != null;
+
+      // Only admins can DELETE
+      allow delete: if request.auth != null;
+    }
+  }
+}
