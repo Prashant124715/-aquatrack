@@ -6,6 +6,7 @@ import {
   addDoc,
   getDocs,
   updateDoc,
+  deleteDoc,
   doc,
   serverTimestamp,
   orderBy,
@@ -64,4 +65,10 @@ export async function getAllReports() {
 export async function updateReportStatus(reportId, status) {
   const reportRef = doc(db, REPORTS_COLLECTION, reportId);
   await updateDoc(reportRef, { status });
+}
+
+// ── Delete a report (admin only) ─────────────────────────────────
+export async function deleteReport(reportId) {
+  const reportRef = doc(db, REPORTS_COLLECTION, reportId);
+  await deleteDoc(reportRef);
 }
